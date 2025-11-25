@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Logo from '../images/shop.webp'
+import Logo from '../images/shop.webp';
 import { List } from "lucide-react";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
 export default function ProductList() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [showCategories, setShowCategories] = useState(false);
-
+   const SlickSlider = Slider.default || Slider;
   useEffect(() => {
     fetch(`${import.meta.env.VITE_URL}/products.json`)
       .then(res => res.json())
@@ -32,14 +36,24 @@ export default function ProductList() {
     );
   });
 
+  const sliderSettings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 2000,
+    arrows: false
+  };
+
   return (
     <div className="max-w-7xl mx-auto p-4">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-2">
-          <img src={Logo} alt="Logo" className="w-12 h-12 rounded-[500px]"/>
+          <img src={Logo} alt="Logo" className="w-12 h-12 rounded-[500px]" />
           <h1 className="text-3xl font-bold">Магазин</h1>
         </div>
-
         <input
           type="text"
           placeholder="Поиск товара..."
@@ -48,15 +62,16 @@ export default function ProductList() {
           className="border p-3 rounded w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
-<div className="mb-4 flex justify-end">
-  <button
-    onClick={() => setShowCategories(true)}
-    className="btn btn-outline flex items-center gap-2"
-  >
-    <List size={18} />
-    Категории
-  </button>
-</div>
+
+      <div className="mb-4 flex justify-end">
+        <button
+          onClick={() => setShowCategories(true)}
+          className="btn btn-outline flex items-center gap-2"
+        >
+          <List size={18} />
+          Категории
+        </button>
+      </div>
 
       {showCategories && (
         <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex">
@@ -83,6 +98,20 @@ export default function ProductList() {
           </div>
         </div>
       )}
+  <div className="mb-6">
+  <SlickSlider {...sliderSettings}>
+    {products.slice(0, 6).map(item => (
+      <Link key={item.id} to={`/product/${item.id}`}>
+        <img
+          src={item.images?.[0]}
+          alt={item.name}
+          className="w-full h-52 object-cover rounded-lg"
+        />
+      </Link>
+    ))}
+  </SlickSlider>
+</div>
+
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {filteredProducts.map(product => (
@@ -116,4 +145,3 @@ export default function ProductList() {
     </div>
   );
 }
-0

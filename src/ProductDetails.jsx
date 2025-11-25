@@ -71,7 +71,7 @@ export default function ProductDetail() {
 
         <button
           onClick={() => navigate(-1)}
-          className="border border-gray-400 hover:border-black transition px-4 py-2 rounded-md flex items-center gap-2 w-32 text-bal"
+          className="border border-gray-400 hover:border-black text-black transition px-4 py-2 rounded-md flex items-center gap-2 w-32 text-bal"
         >
           <ArrowLeft size={18} />
           Назад
